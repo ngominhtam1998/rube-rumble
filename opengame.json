@@ -1,0 +1,69 @@
+{
+  "title": "Rube Rumble",
+  "tagline": "Build wild physics contraptions, trigger musical chain reactions, and out-chaos friends or bots in 4-player kinetic showdowns.",
+  "description": "Rube Rumble is a tactile Rube Goldberg physics contraption sandbox and 4-player chaos party arena. Wire 12 reactive gadgets—steel ramps, turbo springs, pinball bumpers, tipping domino waves, paired wormhole portals, conveyors, gravity wells, pulse repulsors, windmill spinners, chain-reaction TNT barrels, hyper boosters, and splitter prisms—into musical pentatonic cascades. Battle 3 personality bots or 2-4P local hot-seat friends across escalating Chaos Rounds with modifiers like Low-G Moon, Double Volley, and Black Hole Core, solve the limited-budget Daily Chaos puzzle, or share exact Sandbox Lab contraptions with one-click URL blueprint seeds.",
+  "genre": "party-social-sandbox",
+  "kind": "game",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "controls": ["mouse", "keyboard"],
+  "players": "single",
+  "leaderboards": [
+    {
+      "key": "party_high_score",
+      "order": "desc",
+      "label": "Party Rumble High Score",
+      "min": 0,
+      "max": 250000
+    },
+    {
+      "key": "sandbox_combo_score",
+      "order": "desc",
+      "label": "Sandbox Chain Score",
+      "min": 0,
+      "max": 250000
+    },
+    {
+      "key": "daily_chaos_score",
+      "order": "desc",
+      "label": "Daily Chaos Best",
+      "min": 0,
+      "max": 250000
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_launch",
+      "title": "Ignition!",
+      "description": "Launch your first Rube Goldberg contraption."
+    },
+    {
+      "id": "combo_master",
+      "title": "Chain Maestro",
+      "description": "Reach an x8 combo streak in a single run."
+    },
+    {
+      "id": "party_champ",
+      "title": "Party Champion",
+      "description": "Win a full Party Rumble match."
+    },
+    {
+      "id": "domino_architect",
+      "title": "Domino Architect",
+      "description": "Topple 10 or more domino tiles in one contraption."
+    },
+    {
+      "id": "blueprint_sharer",
+      "title": "Master Inventor",
+      "description": "Generate a shareable contraption seed code."
+    },
+    {
+      "id": "daily_clear",
+      "title": "Daily Solver",
+      "description": "Collect every Star and Goal Hoop in Daily Chaos."
+    }
+  ],
+  "sdk": "^0.5"
+}

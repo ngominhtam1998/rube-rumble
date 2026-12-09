@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rube Rumble — Physics Contraption Sandbox &amp; Party Arena</title>
+    <meta
+      name="description"
+      content="Build wild Rube Goldberg physics contraptions, trigger musical chain reactions, and out-chaos friends or bots in 4-player kinetic showdowns."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1426'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ff4d8d' stroke='%23ffc93c' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2300e5ff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="Rube Rumble Physics Arena"></canvas>
+
+    <!-- Top HUD Bar (shown during Sandbox, Party, and Daily Chaos) -->
+    <header id="top-hud" class="hidden">
+      <div class="hud-group">
+        <button id="btn-home" class="brand-btn" title="Back to Title Menu">
+          <span>⚡ RUBE RUMBLE</span>
+        </button>
+        <span id="mode-pill" class="mode-pill">SANDBOX LAB</span>
+      </div>
+
+      <div id="hud-center" class="hud-center"></div>
+
+      <div class="hud-group">
+        <button id="btn-share" class="icon-btn" title="Share / Import Contraption Seed">Share</button>
+        <button id="btn-ranks" class="icon-btn" title="Leaderboard &amp; Achievements">Ranks</button>
+        <button id="btn-mute" class="icon-btn" title="Toggle Audio (M)">SFX On</button>
+        <button id="btn-full" class="icon-btn" title="Fullscreen (F)">Full</button>
+        <button id="btn-help" class="icon-btn" title="Controls &amp; Tips (?)">?</button>
+      </div>
+    </header>
+
+    <!-- Bottom Tactile Gadget Dock -->
+    <footer id="bottom-dock" class="hidden">
+      <div id="gadget-tray" class="gadget-tray" role="toolbar" aria-label="Physics Gadgets"></div>
+
+      <div class="dock-actions">
+        <button id="btn-rot-l" class="tool-mini-btn" title="Rotate Left (Q / Scroll)">↺</button>
+        <button id="btn-rot-r" class="tool-mini-btn" title="Rotate Right (E / Scroll)">↻</button>
+        <button id="btn-undo" class="tool-mini-btn" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="btn-redo" class="tool-mini-btn" title="Redo (Ctrl+Y)">Redo</button>
+        <button id="btn-drop" class="tool-mini-btn hidden" title="Drop Extra Marble (+)">+Ball</button>
+        <button id="btn-clear" class="tool-mini-btn" title="Clear Placed Gadgets">Clear</button>
+        <button id="btn-launch" class="launch-btn">▶ Launch</button>
+      </div>
+    </footer>
+
+    <!-- Live Floating Toast Stack -->
+    <div id="toast-stack" aria-live="polite"></div>
+
+    <!-- Title / Menu Overlay (floats over LIVE running 60fps contraption!) -->
+    <section id="menu-overlay">
+      <div class="menu-card">
+        <div class="menu-kicker">★ Physics Toybox × 4-Player Kinetic Party ★</div>
+        <h1 class="menu-title">RUBE RUMBLE</h1>
+        <p class="menu-sub">
+          Wire springs, pinball bumpers, domino waves, wormholes, splitter prisms &amp; TNT into musical chain
+          reactions — then battle bots or friends on a shared chaos arena!
+        </p>
+
+        <div class="party-setup-bar">
+          <span>Party Setup:</span>
+          <div class="seg-group" id="seg-humans">
+            <button class="seg-btn active" data-humans="1">1P vs 3 Bots</button>
+            <button class="seg-btn" data-humans="2">2P + 2 Bots</button>
+            <button class="seg-btn" data-humans="3">3P + 1 Bot</button>
+            <button class="seg-btn" data-humans="4">4P Hot-Seat</button>
+          </div>
+          <div class="seg-group" id="seg-rounds">
+            <button class="seg-btn active" data-rounds="3">3 Rounds</button>
+            <button class="seg-btn" data-rounds="5">5 Rounds</button>
+          </div>
+        </div>
+
+        <div class="mode-grid">
+          <button id="btn-start-party" class="mode-card primary">
+            <span class="mode-tag">★ Party Showdown</span>
+            <h2>Play Party Rumble</h2>
+            <p>Shared-board 4-player chaos with wild round modifiers, sabotage plays &amp; simultaneous launches!</p>
+          </button>
+
+          <button id="btn-start-sandbox" class="mode-card sandbox">
+            <span class="mode-tag">∞ Free Toybox</span>
+            <h2>Sandbox Lab</h2>
+            <p>12 tactile physics gadgets, 5 showcase contraptions &amp; instant shareable URL blueprint seeds.</p>
+          </button>
+
+          <button id="btn-start-daily" class="mode-card daily">
+            <span class="mode-tag">⚡ Daily Seed</span>
+            <h2>Daily Chaos</h2>
+            <p>Limited gadget budget puzzle — hit every Star &amp; Goal Hoop to climb the leaderboard!</p>
+          </button>
+        </div>
+
+        <div class="menu-footer">
+          <span>Click to Place</span>
+          <span>•</span>
+          <span>Right-Click to Remove</span>
+          <span>•</span>
+          <span>Q / E or Scroll to Rotate</span>
+          <span>•</span>
+          <span>Space to Launch</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Generic Modal Backdrop -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div id="modal-card" class="modal-card"></div>
+    </div>
+
+    <script src="./opengame.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

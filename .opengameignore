@@ -1,0 +1,8 @@
+# Dev/QA files excluded from OpenGame uploads
+tests/
+screenshots/
+scripts/
+SUBMISSION_READY.md
+README.md
+package.json
+package-lock.json
